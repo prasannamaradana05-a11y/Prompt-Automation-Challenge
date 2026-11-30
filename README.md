@@ -1,71 +1,103 @@
 
-# AI-Powered Task Automation
+# AI Task Automation Challenge Lab
 
-## Project Overview
-This project explores how Artificial Intelligence (AI) can automate tasks across different criticality levels using Google's Gemini LLM and LangChain.
-
-It provides an interactive Streamlit application that generates structured analysis for three challenges.
-
-## Challenge Tasks
-
-### Task 1: E-commerce Automation
-Analyzes the feasibility of automating medium-criticality e-commerce tasks, including benefits, risks, mitigation strategies and practical examples.
-
-### Task 2: Medical Automation
-Examines the safety of AI in high-criticality medical tasks, including five advantages, five disadvantages, risks and mitigation strategies. It emphasizes clinician supervision and patient privacy.
-
-### Task 3: AI vs Quantum Computing
-Compares AI and Quantum Computing across low, medium and high-criticality tasks, including current capabilities, limitations, risks and future scope.
-
-## Technologies Used
-- Python
-- Streamlit
-- Google Gemini API
-- LangChain
-- Python Dotenv
+A Gemini-powered Streamlit application that explores the feasibility, benefits, risks, and safeguards of automating tasks across different criticality levels.
 
 ## Features
-- Interactive task selection
-- Gemini-powered analysis generation
-- Structured Markdown responses
-- Error handling
-- Downloadable analysis reports
-- Secure API key configuration using environment variables
 
-## Installation and Setup
+- **E-commerce Automation:** Evaluates AI automation for medium-criticality tasks.
+- **Medical Automation:** Examines the benefits, limitations, risks, and safety requirements of AI in healthcare.
+- **AI vs Quantum Computing:** Compares both technologies across low, medium, and high-criticality tasks.
+- **Structured AI Responses:** Uses task-specific prompts to guide consistent analysis.
+- **Download Reports:** Export generated analysis as Markdown files.
+- **Error Handling:** Handles missing API keys, model initialization failures, and generation errors.
+- **Automated Tests:** Includes unit tests for prompt configuration.
 
-1. Clone the repository:
+## Technology Stack
 
-   git clone YOUR_GITHUB_REPOSITORY_URL
+- Python
+- Streamlit
+- LangChain
+- Google Gemini API
+- python-dotenv
+- unittest
 
-2. Navigate to the project directory:
+## Project Structure
 
-   cd Prompt-Automation-Challenge
+```text
+Prompt-Automation-Challenge/
+│
+├── app.py
+├── main.py
+├── prompts.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+└── tests/
+    └── test_prompts.py
+```
 
-3. Create a virtual environment:
+## Setup and Installation
 
-   python -m venv venv
+### 1. Clone the repository
 
-4. Activate the environment on Windows:
+```bash
+git clone https://github.com/prasannamaradana05-a11y/Prompt-Automation-Challenge.git
+cd Prompt-Automation-Challenge
+```
 
-   venv\Scripts\activate
+### 2. Create and activate a virtual environment
 
-5. Install dependencies:
+Windows:
 
-   pip install -r requirements.txt
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
 
-6. Create a `.env` file in the project directory and add:
+### 3. Install dependencies
 
-   GOOGLE_API_KEY=your_gemini_api_key
+```bash
+python -m pip install -r requirements.txt
+```
 
-7. Run the application:
+### 4. Configure the Gemini API key
 
-   streamlit run app.py
+Create a `.env` file in the project root:
 
-## Security
-- API keys are stored in environment variables.
-- The `.env` file must not be committed to GitHub.
-- Medical AI is treated as decision support, requiring qualified human oversight for critical decisions.
+```env
+GOOGLE_API_KEY=your_gemini_api_key
+```
 
-## Conclusion
-This project demonstrates the potential of AI-powered automation while highlighting the importance of reliability, safety, privacy and human supervision.
+Never upload your actual API key to GitHub.
+
+### 5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+## Run Automated Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Responsible AI Considerations
+
+- Human oversight for high-impact decisions.
+- Data privacy and secure API-key management.
+- Monitoring and validation of AI-generated outputs.
+- Appropriate safeguards for medical and financial applications.
+- Clear limitations on autonomous decision-making.
+
+## Disclaimer
+
+This project is an educational demonstration. AI-generated outputs should be reviewed by qualified humans, particularly in medical and other high-impact domains.
+
+## Author
+
+**Prasanna Maradana**
+
+GitHub: [prasannamaradana05-a11y](https://github.com/prasannamaradana05-a11y)
