@@ -2,8 +2,10 @@
 import os
 import streamlit as st
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+from prompts import TASK_PROMPTS, TASK_REQUIREMENTS
 
 load_dotenv()
 
@@ -15,8 +17,7 @@ st.set_page_config(
 
 st.title("🤖 AI-Powered Task Automation")
 st.write(
-    "Explore the feasibility, benefits, risks and future of "
-    "AI automation across different criticality levels."
+    "Explore AI automation across low, medium and high-risk domains."
 )
 
 api_key = os.getenv("GOOGLE_API_KEY")
@@ -25,113 +26,38 @@ if not api_key:
     st.error("Gemini API key not found. Check your .env file.")
     st.stop()
 
-try:
-    llm = ChatGoogleGenerativeAI(
+
+@st.cache_resource
+def get_model():
+    return ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",
         google_api_key=api_key,
         temperature=0,
         timeout=60,
         max_retries=2
     )
+
+
+try:
+    llm = get_model()
 except Exception as e:
-    st.error("Model initialization failed.")
-    st.caption(f"Error: {type(e).__name__}")
+    st.error("Unable to initialize Gemini.")
+    st.caption(type(e).__name__)
     st.stop()
 
-prompts = {
-    "Task 1 - E-commerce Automation": """
-    Analyze whether AI can automate medium-criticality e-commerce tasks.
-
-    Include:
-    1. Introduction and feasibility assessment.
-    2. Benefits of AI automation.
-    3. Major risks and challenges.
-    4. Practical risk mitigation strategies.
-    5. At least three real-world examples.
-    6. A clear conclusion.
-
-    Discuss customer support, inventory management, dynamic pricing
-    and personalized recommendations.
-
-    Explain human oversight, data privacy, security and reliability.
-    Use realistic examples. Avoid unsupported statistics.
-    Present the answer using clear headings and bullet points.
-    """,
-
-    "Task 2 - Medical Automation": """
-    Analyze whether AI can safely automate high-criticality medical tasks.
-
-    Structure your answer as follows:
-
-    1. Introduction and feasibility.
-    2. Exactly FIVE advantages of AI in healthcare.
-    3. Exactly FIVE disadvantages of AI in healthcare.
-    4. Major risks and their mitigation strategies.
-    5. Practical medical examples.
-    6. Conclusion.
-
-    Discuss diagnostic assistance, patient monitoring, medical imaging,
-    medication safety and administrative automation.
-
-    Emphasize patient privacy, cybersecurity, algorithmic bias,
-    reliability and accountability.
-
-    AI must support qualified medical professionals, not independently
-    make critical diagnoses, prescribe treatments or perform high-risk
-    procedures without appropriate human authorization.
-
-    Clearly explain clinician supervision and human approval.
-    Use accurate information and clear bullet points.
-    """,
-
-    "Task 3 - AI vs Quantum Computing": """
-    Compare Artificial Intelligence (AI) and Quantum Computing (QC)
-    for low, medium and high-criticality tasks.
-
-    Divide the answer into THREE sections:
-
-    A. Low-criticality tasks
-    B. Medium-criticality tasks
-    C. High-criticality tasks
-
-    For EACH section, provide EXACTLY FIVE comparison points
-    comparing AI and Quantum Computing.
-
-    Also explain for each criticality level:
-    1. Current capabilities.
-    2. Limitations.
-    3. Risks.
-    4. Future scope.
-
-    Discuss practical examples such as chatbots, recommendations,
-    logistics optimization, financial modelling, medical research
-    and cybersecurity.
-
-    IMPORTANT TECHNICAL REQUIREMENTS:
-    - Do not claim quantum computers test every possible answer
-      simultaneously or always provide faster solutions.
-    - Explain that current quantum computers have hardware and
-      error-correction limitations.
-    - Distinguish established AI applications from experimental
-      quantum computing applications.
-    - Explain that quantum computing is not a replacement for AI.
-    - Discuss hybrid classical-quantum computing where relevant.
-
-    End with a clear comparison and conclusion.
-    Use technically accurate language and structured headings.
-    """
-}
 
 task = st.selectbox(
     "Choose a challenge task:",
-    list(prompts.keys())
+    list(TASK_PROMPTS.keys())
 )
+
+st.subheader(task)
+
+st.write("**Evaluation requirements:**")
+st.write(TASK_REQUIREMENTS[task])
 
 if "analysis" not in st.session_state:
     st.session_state.analysis = ""
-
-if "analysis_task" not in st.session_state:
-    st.session_state.analysis_task = ""
 
 if st.button("Generate Analysis", type="primary"):
 
@@ -139,8 +65,9 @@ if st.button("Generate Analysis", type="primary"):
         (
             "system",
             "You are an expert technology analyst. "
-            "Provide accurate, balanced, well-structured "
-            "and easy-to-understand answers."
+            "Provide accurate, balanced and structured answers. "
+            "Follow all requested numerical requirements exactly. "
+            "Avoid unsupported claims and exaggerated statements."
         ),
         ("human", "{question}")
     ])
@@ -150,7 +77,7 @@ if st.button("Generate Analysis", type="primary"):
     try:
         with st.spinner("Gemini is generating your analysis..."):
             response = chain.invoke({
-                "question": prompts[task]
+                "question": TASK_PROMPTS[task]
             })
 
         content = response.content
@@ -164,7 +91,7 @@ if st.button("Generate Analysis", type="primary"):
             )
 
         if not isinstance(content, str) or not content.strip():
-            raise ValueError("The model returned an empty response.")
+            raise ValueError("Empty response received.")
 
         st.session_state.analysis = content
         st.session_state.analysis_task = task
@@ -172,20 +99,25 @@ if st.button("Generate Analysis", type="primary"):
         st.success("Analysis generated successfully!")
 
     except Exception as e:
-        st.error("Unable to generate the analysis.")
-        st.warning("Please try again after some time.")
+        st.error("Unable to generate analysis.")
         st.caption(f"Error: {type(e).__name__}")
 
-if st.session_state.analysis:
 
+if st.session_state.analysis:
     st.divider()
     st.subheader(st.session_state.analysis_task)
 
     st.markdown(st.session_state.analysis)
 
     st.download_button(
-        label="Download Analysis",
+        "Download Analysis",
         data=st.session_state.analysis,
         file_name="automation_analysis.md",
         mime="text/markdown"
+    )
+
+    st.info(
+        "Review generated content before relying on it. "
+        "Medical and other high-impact decisions require "
+        "qualified human oversight."
     )
