@@ -32,7 +32,6 @@ def get_model():
     return ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",
         google_api_key=api_key,
-        temperature=0,
         timeout=60,
         max_retries=2
     )
