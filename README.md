@@ -40,4 +40,86 @@ Prompt-Automation-Challenge/
 ├── .env.example
 │
 └── tests/
-    ├── test_prom
+    ├── test_prompts.py
+    ├── test_security.py
+    ├── test_exceptions.py
+    └── test_response_validator.py
+```
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/prasannamaradana05-a11y/Prompt-Automation-Challenge.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd Prompt-Automation-Challenge
+```
+
+3. Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+4. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## API Key Configuration
+
+1. Obtain a Google Gemini API key.
+2. Create a `.env` file in the project root directory.
+3. Add your API key:
+
+```env
+GOOGLE_API_KEY=your_gemini_api_key_here
+```
+
+**Important:** Never upload your actual API key or `.env` file to GitHub. The `.env.example` file is provided as a configuration template.
+
+## Run the Application
+
+Start the Streamlit application:
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in the terminal to access the application.
+
+## Run Automated Tests
+
+Execute the unit tests using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover prompt configurations, API key security, custom exceptions, and response validation.
+
+## Responsible AI
+
+- AI-generated content should be reviewed by humans before use.
+- Medical outputs are intended for informational and analytical purposes only.
+- The application does not replace professional medical advice or clinical judgment.
+- Sensitive information should not be entered into the application.
+- Generated responses may contain inaccuracies and should be independently verified.
+
+## Author
+
+**Prasanna Maradana**
+
+GitHub: [prasannamaradana05-a11y](https://github.com/prasannamaradana05-a11y)
