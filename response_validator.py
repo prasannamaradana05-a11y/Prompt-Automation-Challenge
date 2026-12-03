@@ -4,187 +4,284 @@ import re
 from exceptions import ResponseValidationError
 
 
+TASK_1 = "Task 1 - E-commerce Automation"
+TASK_2 = "Task 2 - Medical Automation"
+TASK_3 = "Task 3 - AI vs Quantum Computing"
+
+
+def clean_heading(heading):
+    """Normalize a Markdown heading."""
+
+    heading = re.sub(r"\*\*", "", heading)
+    heading = re.sub(r"`", "", heading)
+    return heading.strip().lower()
+
+
+def get_heading_info(line):
+    """Return heading level and text."""
+
+    match = re.match(
+        r"^[ \t]*(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$",
+        line
+    )
+
+    if not match:
+        return None, None
+
+    return len(match.group(1)), clean_heading(match.group(2))
+
+
+def extract_section(lines, heading_names):
+    """Extract a section until the next heading of equal or higher level."""
+
+    if isinstance(heading_names, str):
+        heading_names = [heading_names]
+
+    accepted = [name.lower() for name in heading_names]
+
+    for index, line in enumerate(lines):
+        level, heading = get_heading_info(line)
+
+        if level is None:
+            continue
+
+        if heading not in accepted:
+            continue
+
+        content = []
+
+        for next_line in lines[index + 1:]:
+            next_level, _ = get_heading_info(next_line)
+
+            if next_level is not None and next_level <= level:
+                break
+
+            content.append(next_line)
+
+        return "\n".join(content).strip()
+
+    return None
+
+
+def required_section(lines, heading_names, message):
+    """Return a required non-empty section."""
+
+    section = extract_section(lines, heading_names)
+
+    if section is None or not section.strip():
+        raise ResponseValidationError(message)
+
+    return section
+
+
 def get_numbered_items(section):
-    """Count numbered points in a section."""
-    return re.findall(
-        r"(?m)^[ \t]*\d+[.)][ \t]+.+",
-        section
+    """Extract sequential numbered list items."""
+
+    if not section:
+        return []
+
+    return [
+        int(number)
+        for number in re.findall(
+            r"(?m)^[ \t]*(\d+)[.)][ \t]+\S.*$",
+            section
+        )
+    ]
+
+
+def validate_numbering(section, count):
+    """Require exactly the specified number of sequential items."""
+
+    numbers = get_numbered_items(section)
+
+    return numbers == list(range(1, count + 1))
+
+
+def validate_ecommerce(lines):
+
+    advantages = required_section(
+        lines,
+        "advantages",
+        "Missing or empty Advantages section."
+    )
+
+    disadvantages = required_section(
+        lines,
+        "disadvantages",
+        "Missing or empty Disadvantages section."
+    )
+
+    risks = required_section(
+        lines,
+        ["risks and mitigations", "risks"],
+        "Missing or empty Risks and Mitigations section."
+    )
+
+    examples = required_section(
+        lines,
+        ["practical examples", "examples"],
+        "Missing or empty Practical Examples section."
+    )
+
+    required_section(
+        lines,
+        "conclusion",
+        "Missing or empty Conclusion section."
+    )
+
+    if not validate_numbering(advantages, 4):
+        raise ResponseValidationError(
+            "Exactly four sequentially numbered advantages are required."
+        )
+
+    if not validate_numbering(disadvantages, 4):
+        raise ResponseValidationError(
+            "Exactly four sequentially numbered disadvantages are required."
+        )
+
+    risk_matches = list(re.finditer(
+        r"(?im)^[ \t]*#{1,6}[ \t]+(?:\*\*)?(\d+)[.)][ \t]+.+$",
+        risks
+    ))
+
+    risk_numbers = [int(match.group(1)) for match in risk_matches]
+
+    if risk_numbers != [1, 2, 3, 4]:
+        raise ResponseValidationError(
+            "Exactly four sequentially numbered risks are required."
+        )
+
+    for index, match in enumerate(risk_matches):
+
+        start = match.end()
+
+        end = (
+            risk_matches[index + 1].start()
+            if index + 1 < len(risk_matches)
+            else len(risks)
+        )
+
+        risk_block = risks[start:end]
+
+        if not re.search(
+            r"(?im)^[ \t]*[-*][ \t]*\*\*Mitigation:",
+            risk_block
+        ):
+            raise ResponseValidationError(
+                f"Risk {risk_numbers[index]} is missing its mitigation."
+            )
+
+    example_numbers = re.findall(
+        r"(?im)^[ \t]*#{1,6}[ \t]+Example[ \t]+(\d+)\b",
+        examples
+    )
+
+    if example_numbers != ["1", "2", "3"]:
+        raise ResponseValidationError(
+            "Exactly three practical examples numbered 1, 2 and 3 are required."
+        )
+
+
+def validate_medical(lines):
+
+    advantages = required_section(
+        lines,
+        "advantages",
+        "Missing or empty Advantages section."
+    )
+
+    disadvantages = required_section(
+        lines,
+        "disadvantages",
+        "Missing or empty Disadvantages section."
+    )
+
+    required_section(
+        lines,
+        ["risks", "risks and challenges"],
+        "Missing or empty Risks section."
+    )
+
+    required_section(
+        lines,
+        ["privacy", "data privacy", "privacy and security"],
+        "Missing or empty Privacy section."
+    )
+
+    required_section(
+        lines,
+        ["human oversight", "human supervision"],
+        "Missing or empty Human Oversight section."
+    )
+
+    if not validate_numbering(advantages, 5):
+        raise ResponseValidationError(
+            "Exactly five sequentially numbered advantages are required."
+        )
+
+    if not validate_numbering(disadvantages, 5):
+        raise ResponseValidationError(
+            "Exactly five sequentially numbered disadvantages are required."
+        )
+
+
+def validate_quantum(lines):
+
+    for level in ["low", "medium", "high"]:
+
+        section = required_section(
+            lines,
+            f"{level}-criticality",
+            f"Missing or empty {level}-criticality section."
+        )
+
+        if not validate_numbering(section, 5):
+            raise ResponseValidationError(
+                f"{level.capitalize()}-criticality must contain "
+                "exactly five sequentially numbered points."
+            )
+
+    required_section(
+        lines,
+        ["capabilities", "current capabilities"],
+        "Missing or empty Capabilities section."
+    )
+
+    required_section(
+        lines,
+        ["limitations", "current limitations"],
+        "Missing or empty Limitations section."
+    )
+
+    required_section(
+        lines,
+        ["future scope", "future prospects"],
+        "Missing or empty Future Scope section."
     )
 
 
-def extract_section(lines, heading_pattern):
-    """Extract a section while preserving nested headings."""
-
-    start_index = None
-    heading_level = None
-
-    for index, line in enumerate(lines):
-        match = re.match(heading_pattern, line, re.IGNORECASE)
-
-        if match:
-            start_index = index
-
-            level_match = re.match(
-                r"^[ \t]*(#{1,6})[ \t]+",
-                line
-            )
-
-            if level_match:
-                heading_level = len(level_match.group(1))
-
-            break
-
-    if start_index is None:
-        return ""
-
-    section_lines = []
-
-    for line in lines[start_index + 1:]:
-
-        if heading_level is not None:
-            next_heading = re.match(
-                r"^[ \t]*(#{1,6})[ \t]+",
-                line
-            )
-
-            if next_heading:
-                next_level = len(next_heading.group(1))
-
-                if next_level <= heading_level:
-                    break
-
-        section_lines.append(line)
-
-    return "\n".join(section_lines)
-
-
 def validate_response(task, content):
-    """Validate generated content against task requirements."""
+    """Validate AI-generated responses."""
 
     if not isinstance(content, str) or not content.strip():
         raise ResponseValidationError(
             "The AI response is empty or invalid."
         )
 
-    # Split the response only once and reuse the lines.
     lines = content.splitlines()
 
-    # TASK 1: E-commerce Automation
-    if task == "Task 1 - E-commerce Automation":
+    if task == TASK_1:
+        validate_ecommerce(lines)
 
-        advantages = extract_section(
-            lines,
-            r"^[ \t]*#{1,6}[ \t]+Advantages\b"
+    elif task == TASK_2:
+        validate_medical(lines)
+
+    elif task == TASK_3:
+        validate_quantum(lines)
+
+    else:
+        raise ResponseValidationError(
+            f"Unsupported task: {task}"
         )
-
-        disadvantages = extract_section(
-            lines,
-            r"^[ \t]*#{1,6}[ \t]+Disadvantages\b"
-        )
-
-        risks = extract_section(
-            lines,
-            r"^[ \t]*#{1,6}[ \t]+Risks and Mitigations\b"
-        )
-
-        examples = extract_section(
-            lines,
-            r"^[ \t]*#{1,6}[ \t]+Practical Examples\b"
-        )
-
-        conclusion = extract_section(
-            lines,
-            r"^[ \t]*#{1,6}[ \t]+Conclusion\b"
-        )
-
-        if len(get_numbered_items(advantages)) < 4:
-            raise ResponseValidationError(
-                "E-commerce response must contain at least "
-                "four numbered advantages."
-            )
-
-        if len(get_numbered_items(disadvantages)) < 4:
-            raise ResponseValidationError(
-                "E-commerce response must contain at least "
-                "four numbered disadvantages."
-            )
-
-        risk_items = re.findall(
-            r"(?m)^[ \t]*#{1,6}[ \t]+(?:\*\*)?\d+[.)][ \t]+.+",
-            risks
-        )
-
-        if len(risk_items) < 4:
-            raise ResponseValidationError(
-                "E-commerce response must contain at least "
-                "four numbered risks."
-            )
-
-        mitigations = re.findall(
-            r"(?im)^[ \t]*[-*][ \t]*\*\*Mitigation:",
-            risks
-        )
-
-        if len(mitigations) < 4:
-            raise ResponseValidationError(
-                "E-commerce response must provide mitigation "
-                "strategies for at least four risks."
-            )
-
-        example_items = re.findall(
-            r"(?im)^[ \t]*#{1,6}[ \t]+Example[ \t]+\d+\b",
-            examples
-        )
-
-        if len(example_items) < 3:
-            raise ResponseValidationError(
-                "E-commerce response must contain at least "
-                "three practical examples."
-            )
-
-        if not conclusion.strip():
-            raise ResponseValidationError(
-                "E-commerce response must contain a conclusion."
-            )
-
-    # TASK 2: Medical Automation
-    elif task == "Task 2 - Medical Automation":
-
-        advantages_section = extract_section(
-            lines,
-            r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*)?Advantages\b"
-        )
-
-        disadvantages_section = extract_section(
-            lines,
-            r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*)?Disadvantages\b"
-        )
-
-        advantages = get_numbered_items(advantages_section)
-        disadvantages = get_numbered_items(disadvantages_section)
-
-        if len(advantages) != 5 or len(disadvantages) != 5:
-            raise ResponseValidationError(
-                "Medical response must contain exactly five "
-                "numbered advantages and five numbered disadvantages."
-            )
-
-    # TASK 3: AI vs Quantum Computing
-    elif task == "Task 3 - AI vs Quantum Computing":
-
-        for level in ["low", "medium", "high"]:
-
-            section = extract_section(
-                lines,
-                rf"^[ \t]*(?:#{{1,6}}[ \t]*)?(?:\*\*)?{level}-criticality\b"
-            )
-
-            points = get_numbered_items(section)
-
-            if len(points) != 5:
-                raise ResponseValidationError(
-                    f"{level.capitalize()}-criticality section "
-                    "must contain exactly five numbered points."
-                )
 
     return True

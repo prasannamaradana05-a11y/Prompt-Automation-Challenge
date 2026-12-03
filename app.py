@@ -7,7 +7,12 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from prompts import TASK_PROMPTS, TASK_REQUIREMENTS
 from security import get_api_key, APIKeyError
 from response_validator import validate_response
-from exceptions import ResponseValidationError
+from exceptions import (
+    ResponseValidationError,
+    ModelInitializationError,
+    ModelRequestError
+)
+
 
 load_dotenv()
 
@@ -22,7 +27,8 @@ st.write(
     "Explore AI automation across low, medium and high-risk domains."
 )
 
-# API Key Validation
+
+# Validate API Key
 try:
     api_key = get_api_key()
 
@@ -31,29 +37,27 @@ except APIKeyError as error:
     st.stop()
 
 
-# Initialize Gemini Model
+# Initialize Gemini Model Only When Required
 @st.cache_resource
-def get_model():
-    return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
-        google_api_key=api_key,
-        timeout=60,
-        max_retries=2
-    )
+def get_model(api_key):
+    try:
+        return ChatGoogleGenerativeAI(
+            model="gemini-3.5-flash-lite",
+            google_api_key=api_key,
+            timeout=60,
+            max_retries=2
+        )
+
+    except Exception as error:
+        raise ModelInitializationError(
+            "Unable to initialize Gemini model."
+        ) from error
 
 
-try:
-    llm = get_model()
-
-except Exception as error:
-    st.error("Unable to initialize Gemini.")
-    st.caption(type(error).__name__)
-    st.stop()
-
-
-# Cache the reusable analysis prompt chain
+# Cache the Reusable Analysis Chain
 @st.cache_resource
-def get_analysis_chain():
+def get_analysis_chain(api_key):
+
     prompt = ChatPromptTemplate.from_messages([
         (
             "system",
@@ -72,7 +76,7 @@ def get_analysis_chain():
         ("human", "{question}")
     ])
 
-    return prompt | llm
+    return prompt | get_model(api_key)
 
 
 # Task Selection
@@ -98,48 +102,86 @@ if "analysis_task" not in st.session_state:
 # Generate Analysis
 if st.button("Generate Analysis", type="primary"):
 
-    chain = get_analysis_chain()
-
     try:
         with st.spinner("Gemini is generating your analysis..."):
 
-            response = chain.invoke({
-                "question": TASK_PROMPTS[task]
-            })
+            # Initialize or retrieve cached chain
+            try:
+                chain = get_analysis_chain(api_key)
 
-        content = response.content
+            except ModelInitializationError:
+                raise
 
-        if isinstance(content, list):
-            content = "\n".join(
-                block.get("text", "")
-                for block in content
-                if isinstance(block, dict)
-                and block.get("type") == "text"
-            )
+            # Generate AI response
+            try:
+                response = chain.invoke({
+                    "question": TASK_PROMPTS[task]
+                })
 
-        # Validate AI Response
-        validate_response(task, content)
+            except Exception as error:
+                raise ModelRequestError(
+                    "Gemini failed to generate a response."
+                ) from error
 
+            # Extract response content
+            content = response.content
+
+            if isinstance(content, list):
+                content = "\n".join(
+                    block.get("text", "")
+                    for block in content
+                    if isinstance(block, dict)
+                    and block.get("type") == "text"
+                    and isinstance(block.get("text"), str)
+                )
+
+            # Validate AI response
+            validate_response(task, content)
+
+        # Store only validated responses
         st.session_state.analysis = content
         st.session_state.analysis_task = task
 
-        st.success("Analysis generated and validated successfully!")
+        st.success(
+            "Analysis generated and validated successfully!"
+        )
 
     except ResponseValidationError as error:
         st.session_state.analysis = ""
-        st.error("The generated response did not meet the required format.")
+        st.session_state.analysis_task = ""
+
+        st.error(
+            "The generated response did not meet the required format."
+        )
+        st.caption(str(error))
+
+    except ModelInitializationError as error:
+        st.session_state.analysis = ""
+        st.session_state.analysis_task = ""
+
+        st.error("Unable to initialize Gemini.")
+        st.caption(str(error))
+
+    except ModelRequestError as error:
+        st.session_state.analysis = ""
+        st.session_state.analysis_task = ""
+
+        st.error("Unable to generate analysis.")
         st.caption(str(error))
 
     except Exception as error:
         st.session_state.analysis = ""
-        st.error("Unable to generate analysis.")
-        st.caption(f"Error: {type(error).__name__}")
+        st.session_state.analysis_task = ""
+
+        st.error("An unexpected error occurred.")
+        st.caption(f"Error type: {type(error).__name__}")
 
 
 # Display and Download Validated Analysis
 if st.session_state.analysis:
 
     st.divider()
+
     st.subheader(st.session_state.analysis_task)
 
     st.markdown(st.session_state.analysis)

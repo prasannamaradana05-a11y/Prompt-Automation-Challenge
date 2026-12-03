@@ -15,19 +15,21 @@ tasks require human judgment. Discuss feasibility using current
 AI capabilities and realistic business scenarios.
 
 ## Advantages
-Provide AT LEAST FOUR numbered advantages.
-Use this exact format:
+Provide EXACTLY FOUR numbered advantages, numbered 1 to 4.
+
+Use this format:
 1. **Advantage:** Explanation.
 2. **Advantage:** Explanation.
 3. **Advantage:** Explanation.
 4. **Advantage:** Explanation.
 
-Explain practical benefits such as efficiency, scalability,
-customer support, cost management, and improved decision-making.
+Discuss efficiency, scalability, customer support, cost management,
+and improved decision-making.
 
 ## Disadvantages
-Provide AT LEAST FOUR numbered disadvantages.
-Use this exact format:
+Provide EXACTLY FOUR numbered disadvantages, numbered 1 to 4.
+
+Use this format:
 1. **Disadvantage:** Explanation.
 2. **Disadvantage:** Explanation.
 3. **Disadvantage:** Explanation.
@@ -37,37 +39,49 @@ Discuss implementation costs, technical limitations, dependence
 on data quality, reduced human interaction, and operational challenges.
 
 ## Risks and Mitigations
-Include AT LEAST FOUR numbered risk subheadings.
-Mitigation for every major risk must be provided using a bullet
-with exactly the label **Mitigation:**.
-Provide a clear explanation and practical mitigation for each risk.
+Provide EXACTLY FOUR numbered risk subheadings, numbered 1 to 4.
+Each risk must have its own mitigation bullet using exactly
+the label **Mitigation:**.
 
-Example format:
-### 1. Privacy Risks
-Explain the risk and provide a realistic e-commerce scenario.
+Group the following risk categories into four clear risk groups:
+1. Privacy and security risks.
+2. Pricing errors.
+3. Algorithmic bias.
+4. Hallucinations and unreliable automation.
+
+Explain realistic scenarios, possible effects on customers and
+businesses, and practical mitigation strategies.
+
+Use this format:
+
+### 1. Privacy and Security Risks
+Explain the risk and give a realistic scenario.
 - **Mitigation:** Explain how to reduce the risk.
 
-### 2. Security Risks
-Explain the risk and provide a realistic e-commerce scenario.
+### 2. Pricing Errors
+Explain the risk and give a realistic scenario.
 - **Mitigation:** Explain how to reduce the risk.
 
-Include risks involving privacy, security, pricing errors,
-algorithmic bias, hallucinations, and unreliable automation.
-Discuss their possible effects on customers and businesses.
-Ensure that every identified major risk has a corresponding
-mitigation strategy.
+### 3. Algorithmic Bias
+Explain the risk and give a realistic scenario.
+- **Mitigation:** Explain how to reduce the risk.
+
+### 4. Hallucinations and Unreliable Automation
+Explain the risk and give a realistic scenario.
+- **Mitigation:** Explain how to reduce the risk.
+
+Do not create additional numbered risk headings.
 
 ## Practical Examples
-Provide AT LEAST THREE detailed practical examples using these
-exact subheadings:
+Provide EXACTLY THREE detailed practical examples using
+these exact subheadings:
 
 ### Example 1: AI-Powered Customer Support
 Explain how an AI chatbot handles common customer questions,
 order tracking, return policies, and routine complaints.
-Describe a realistic customer interaction, the benefits,
-possible errors, and safeguards.
-Explain when the chatbot should transfer the conversation
-to a human customer support representative.
+Describe a realistic customer interaction, benefits, possible
+errors, and safeguards. Explain when it should transfer the
+conversation to a human representative.
 
 ### Example 2: Automated Inventory Management
 Explain how AI analyzes historical sales, current stock,
@@ -78,13 +92,12 @@ human approval for important purchasing decisions.
 
 ### Example 3: AI-Assisted Dynamic Pricing
 Explain how AI analyzes demand, competition, inventory,
-and other permitted pricing factors to recommend prices.
+and permitted pricing factors to recommend prices.
 Give a realistic example of a price recommendation.
 Discuss pricing errors, unfair pricing, monitoring,
-transparent pricing policies, and human approval
-for sensitive pricing changes.
+transparent policies, and human approval for sensitive changes.
 
-For every example, clearly explain:
+For every example, explain:
 - The business problem.
 - How AI performs the task.
 - A realistic practical scenario.
@@ -93,7 +106,7 @@ For every example, clearly explain:
 - Human approval and supervision.
 - Monitoring and fallback mechanisms.
 
-Do not claim that AI can guarantee error-free decisions.
+Do not claim that AI guarantees error-free decisions.
 
 ## Conclusion
 Give a balanced conclusion explaining which e-commerce tasks
@@ -115,10 +128,9 @@ decision-making and life-critical medical procedures.
 Explain why healthcare automation requires stronger safeguards.
 
 ## Advantages
-Provide EXACTLY five numbered advantages.
-Use EXACTLY five numbered advantages, numbered from 1 to 5.
+Provide EXACTLY FIVE numbered advantages, numbered 1 to 5.
 
-Discuss practical benefits such as:
+Discuss:
 - Faster analysis of medical information.
 - Assistance in medical image interpretation.
 - Reduced administrative workload.
@@ -128,23 +140,22 @@ Discuss practical benefits such as:
 Explain each advantage with a realistic healthcare application.
 
 ## Disadvantages
-Provide EXACTLY five numbered disadvantages.
-Use EXACTLY five numbered disadvantages, numbered from 1 to 5.
+Provide EXACTLY FIVE numbered disadvantages, numbered 1 to 5.
 
-Discuss limitations such as:
+Discuss:
 - Incorrect predictions and recommendations.
 - Biased or incomplete training data.
 - Patient privacy concerns.
 - High implementation and maintenance costs.
 - Overdependence on automated systems.
 
-Explain the possible consequences for healthcare providers
+Explain possible consequences for healthcare providers
 and patients.
 
-## Major Risks and Mitigations
+## Risks
 Explain major healthcare risks and practical mitigation strategies.
 
-Cover at least the following:
+Cover:
 - Incorrect clinical predictions.
 - Patient data breaches.
 - Algorithmic bias and unequal treatment.
@@ -159,7 +170,7 @@ audit trails, and fallback to established medical procedures.
 ## Practical Healthcare Examples
 Give AT LEAST THREE realistic and detailed examples.
 
-Include examples such as:
+Include:
 1. AI-assisted medical image analysis to flag potentially
    abnormal findings for radiologist review.
 2. AI-assisted patient monitoring to identify warning patterns
@@ -174,16 +185,22 @@ situations, and the role of qualified healthcare professionals.
 Do not present AI-generated outputs as confirmed diagnoses.
 Do not suggest that AI independently prescribes treatment.
 
-## Clinician Supervision and Patient Privacy
-Explain why qualified clinicians must supervise AI and how
-patient information should be protected.
+## Privacy
+Explain why patient information must be protected.
 
 Discuss informed consent where applicable, data minimization,
-encryption, access control, secure storage, regulatory compliance,
-auditability, and human accountability.
+encryption, access control, secure storage, applicable healthcare
+privacy regulations, auditability, and human accountability.
 
-Explain why patients should not be denied appropriate medical
-attention because of an automated system.
+Use relevant examples. Do not imply that one country's privacy
+law applies universally.
+
+## Human Oversight
+Explain why qualified clinicians must supervise AI systems.
+
+Discuss clinician review, human accountability, appropriate
+escalation procedures, and why patients should not be denied
+appropriate medical attention because of an automated system.
 
 ## Conclusion
 Define safe boundaries for medical AI automation.
@@ -239,11 +256,21 @@ Include realistic examples such as healthcare decision support,
 critical infrastructure, cybersecurity research, and
 scientific simulations.
 
-Explain the safety requirements, limitations, reliability
-concerns, validation needs, and consequences of incorrect results.
+Explain safety requirements, limitations, reliability concerns,
+validation needs, and consequences of incorrect results.
 
 Discuss why high-impact decisions require expert supervision,
 testing, and established safety procedures.
+
+## Capabilities
+Explain the current capabilities of AI and quantum computing.
+Distinguish widely deployed AI applications from current
+quantum computing capabilities and research.
+
+## Limitations
+Explain the limitations of both technologies, including
+computational requirements, hardware constraints, cost,
+reliability, scalability, and practical deployment challenges.
 
 ## Overall Comparison
 Compare AI and Quantum Computing across:
@@ -261,14 +288,14 @@ Explain that quantum computing is not automatically faster
 than classical computing and provides advantages only for
 certain suitable problems.
 
-## Conclusion and Future Scope
+## Future Scope
 Summarize realistic future opportunities and limitations.
 
 Explain possible hybrid approaches combining classical computing,
 AI, and quantum computing research.
 
-Discuss the potential for future optimization, scientific
-discovery, and specialized computational applications.
+Discuss potential future optimization, scientific discovery,
+and specialized computational applications.
 
 Explain that quantum computing does not automatically provide
 speedups and cannot generally replace AI.
@@ -281,9 +308,10 @@ three criticality sections.
 """,
 }
 
+
 TASK_REQUIREMENTS = {
     "Task 1 - E-commerce Automation":
-        "Feasibility | 4 benefits | 4 risks | Mitigations | 3 examples | Conclusion",
+        "Exactly 4 benefits | Exactly 4 risks with mitigations | 3 examples | Conclusion",
 
     "Task 2 - Medical Automation":
         "Exactly 5 advantages | Exactly 5 disadvantages | Risks | Privacy | Human oversight",
