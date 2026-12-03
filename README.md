@@ -102,13 +102,23 @@ Open the local URL displayed in the terminal to access the application.
 
 ## Run Automated Tests
 
-Execute the unit tests using:
+Run the test suite using Python's built-in unittest framework:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The tests cover prompt configurations, API key security, custom exceptions, and response validation.
+Alternatively, if pytest is installed:
+
+```bash
+python -m pytest -v
+```
+
+The tests cover:
+- Prompt configurations for all three tasks.
+- API key validation and security.
+- Custom exception handling.
+- AI response structure and validation.
 
 ## Responsible AI
 
