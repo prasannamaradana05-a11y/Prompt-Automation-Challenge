@@ -51,6 +51,30 @@ except Exception as error:
     st.stop()
 
 
+# Cache the reusable analysis prompt chain
+@st.cache_resource
+def get_analysis_chain():
+    prompt = ChatPromptTemplate.from_messages([
+        (
+            "system",
+            "You are an expert technology analyst. "
+            "Provide accurate, balanced and structured answers. "
+            "Follow all requested numerical requirements exactly. "
+            "Avoid unsupported claims and exaggerated statements. "
+            "Use clear Markdown headings. "
+            "For medical automation, use the exact headings "
+            "'## Advantages' and '## Disadvantages'. "
+            "For AI vs Quantum Computing, use the exact headings "
+            "'## Low-criticality', '## Medium-criticality', "
+            "and '## High-criticality'. "
+            "Follow the required numbered-point counts exactly."
+        ),
+        ("human", "{question}")
+    ])
+
+    return prompt | llm
+
+
 # Task Selection
 task = st.selectbox(
     "Choose a challenge task:",
@@ -74,25 +98,7 @@ if "analysis_task" not in st.session_state:
 # Generate Analysis
 if st.button("Generate Analysis", type="primary"):
 
-    prompt = ChatPromptTemplate.from_messages([
-        (
-            "system",
-            "You are an expert technology analyst. "
-            "Provide accurate, balanced and structured answers. "
-            "Follow all requested numerical requirements exactly. "
-            "Avoid unsupported claims and exaggerated statements. "
-            "Use clear Markdown headings. "
-            "For medical automation, use the exact headings "
-            "'## Advantages' and '## Disadvantages'. "
-            "For AI vs Quantum Computing, use the exact headings "
-            "'## Low-criticality', '## Medium-criticality', "
-            "and '## High-criticality'. "
-            "Follow the required numbered-point counts exactly."
-        ),
-        ("human", "{question}")
-    ])
-
-    chain = prompt | llm
+    chain = get_analysis_chain()
 
     try:
         with st.spinner("Gemini is generating your analysis..."):

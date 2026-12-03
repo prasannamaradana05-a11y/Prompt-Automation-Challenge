@@ -12,10 +12,8 @@ def get_numbered_items(section):
     )
 
 
-def extract_section(content, heading_pattern):
+def extract_section(lines, heading_pattern):
     """Extract a section while preserving nested headings."""
-
-    lines = content.splitlines()
 
     start_index = None
     heading_level = None
@@ -68,31 +66,34 @@ def validate_response(task, content):
             "The AI response is empty or invalid."
         )
 
+    # Split the response only once and reuse the lines.
+    lines = content.splitlines()
+
     # TASK 1: E-commerce Automation
     if task == "Task 1 - E-commerce Automation":
 
         advantages = extract_section(
-            content,
+            lines,
             r"^[ \t]*#{1,6}[ \t]+Advantages\b"
         )
 
         disadvantages = extract_section(
-            content,
+            lines,
             r"^[ \t]*#{1,6}[ \t]+Disadvantages\b"
         )
 
         risks = extract_section(
-            content,
+            lines,
             r"^[ \t]*#{1,6}[ \t]+Risks and Mitigations\b"
         )
 
         examples = extract_section(
-            content,
+            lines,
             r"^[ \t]*#{1,6}[ \t]+Practical Examples\b"
         )
 
         conclusion = extract_section(
-            content,
+            lines,
             r"^[ \t]*#{1,6}[ \t]+Conclusion\b"
         )
 
@@ -150,12 +151,12 @@ def validate_response(task, content):
     elif task == "Task 2 - Medical Automation":
 
         advantages_section = extract_section(
-            content,
+            lines,
             r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*)?Advantages\b"
         )
 
         disadvantages_section = extract_section(
-            content,
+            lines,
             r"^[ \t]*(?:#{1,6}[ \t]*)?(?:\*\*)?Disadvantages\b"
         )
 
@@ -174,7 +175,7 @@ def validate_response(task, content):
         for level in ["low", "medium", "high"]:
 
             section = extract_section(
-                content,
+                lines,
                 rf"^[ \t]*(?:#{{1,6}}[ \t]*)?(?:\*\*)?{level}-criticality\b"
             )
 

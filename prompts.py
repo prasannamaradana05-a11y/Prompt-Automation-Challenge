@@ -9,8 +9,10 @@ IMPORTANT: Follow the exact Markdown structure below because the
 response is automatically validated.
 
 ## Definition and Feasibility
-Define medium-criticality e-commerce tasks and explain whether AI
-can automate them.
+Define medium-criticality e-commerce tasks. Explain what makes a
+task medium-criticality, which tasks AI can automate, and which
+tasks require human judgment. Discuss feasibility using current
+AI capabilities and realistic business scenarios.
 
 ## Advantages
 Provide AT LEAST FOUR numbered advantages.
@@ -20,6 +22,9 @@ Use this exact format:
 3. **Advantage:** Explanation.
 4. **Advantage:** Explanation.
 
+Explain practical benefits such as efficiency, scalability,
+customer support, cost management, and improved decision-making.
+
 ## Disadvantages
 Provide AT LEAST FOUR numbered disadvantages.
 Use this exact format:
@@ -28,40 +33,72 @@ Use this exact format:
 3. **Disadvantage:** Explanation.
 4. **Disadvantage:** Explanation.
 
+Discuss implementation costs, technical limitations, dependence
+on data quality, reduced human interaction, and operational challenges.
+
 ## Risks and Mitigations
 Include AT LEAST FOUR numbered risk subheadings.
-Provide Mitigation for every major risk using a bullet
+Mitigation for every major risk must be provided using a bullet
 with exactly the label **Mitigation:**.
+Provide a clear explanation and practical mitigation for each risk.
 
 Example format:
 ### 1. Privacy Risks
-Explain the risk.
+Explain the risk and provide a realistic e-commerce scenario.
 - **Mitigation:** Explain how to reduce the risk.
 
 ### 2. Security Risks
-Explain the risk.
+Explain the risk and provide a realistic e-commerce scenario.
 - **Mitigation:** Explain how to reduce the risk.
 
 Include risks involving privacy, security, pricing errors,
-bias, hallucinations, and unreliable automation.
+algorithmic bias, hallucinations, and unreliable automation.
+Discuss their possible effects on customers and businesses.
+Ensure that every identified major risk has a corresponding
+mitigation strategy.
 
 ## Practical Examples
-Provide AT LEAST THREE practical examples using these exact
-subheadings:
-### Example 1: [Title]
-Explain the use case and its safeguards.
+Provide AT LEAST THREE detailed practical examples using these
+exact subheadings:
 
-### Example 2: [Title]
-Explain the use case and its safeguards.
+### Example 1: AI-Powered Customer Support
+Explain how an AI chatbot handles common customer questions,
+order tracking, return policies, and routine complaints.
+Describe a realistic customer interaction, the benefits,
+possible errors, and safeguards.
+Explain when the chatbot should transfer the conversation
+to a human customer support representative.
 
-### Example 3: [Title]
-Explain the use case and its safeguards.
+### Example 2: Automated Inventory Management
+Explain how AI analyzes historical sales, current stock,
+and demand patterns to recommend inventory replenishment.
+Describe a realistic situation involving increased demand.
+Discuss inaccurate predictions, stock shortages, and
+human approval for important purchasing decisions.
 
-Discuss human approval, monitoring, and fallback mechanisms.
+### Example 3: AI-Assisted Dynamic Pricing
+Explain how AI analyzes demand, competition, inventory,
+and other permitted pricing factors to recommend prices.
+Give a realistic example of a price recommendation.
+Discuss pricing errors, unfair pricing, monitoring,
+transparent pricing policies, and human approval
+for sensitive pricing changes.
+
+For every example, clearly explain:
+- The business problem.
+- How AI performs the task.
+- A realistic practical scenario.
+- Expected benefits.
+- Possible risks or failure situations.
+- Human approval and supervision.
+- Monitoring and fallback mechanisms.
+
+Do not claim that AI can guarantee error-free decisions.
 
 ## Conclusion
 Give a balanced conclusion explaining which e-commerce tasks
-AI can automate and where human supervision is necessary.
+AI can automate, which tasks require human approval, and how
+responsible AI implementation can improve business operations.
 
 Do not invent statistics. Use clear explanations and realistic examples.
 """,
@@ -73,27 +110,87 @@ Follow this exact Markdown structure:
 
 ## Definition and Feasibility
 Explain high-criticality medical tasks and AI feasibility.
+Differentiate routine administrative automation from clinical
+decision-making and life-critical medical procedures.
+Explain why healthcare automation requires stronger safeguards.
 
 ## Advantages
 Provide EXACTLY five numbered advantages.
 Use EXACTLY five numbered advantages, numbered from 1 to 5.
 
+Discuss practical benefits such as:
+- Faster analysis of medical information.
+- Assistance in medical image interpretation.
+- Reduced administrative workload.
+- Improved healthcare resource management.
+- Support for clinical research and monitoring.
+
+Explain each advantage with a realistic healthcare application.
+
 ## Disadvantages
 Provide EXACTLY five numbered disadvantages.
 Use EXACTLY five numbered disadvantages, numbered from 1 to 5.
 
+Discuss limitations such as:
+- Incorrect predictions and recommendations.
+- Biased or incomplete training data.
+- Patient privacy concerns.
+- High implementation and maintenance costs.
+- Overdependence on automated systems.
+
+Explain the possible consequences for healthcare providers
+and patients.
+
 ## Major Risks and Mitigations
 Explain major healthcare risks and practical mitigation strategies.
 
+Cover at least the following:
+- Incorrect clinical predictions.
+- Patient data breaches.
+- Algorithmic bias and unequal treatment.
+- Automation failures and system downtime.
+- Lack of transparency and accountability.
+
+For each major risk, explain a realistic healthcare scenario,
+its potential consequences, and specific safeguards.
+Discuss clinician review, clinical validation, access controls,
+audit trails, and fallback to established medical procedures.
+
 ## Practical Healthcare Examples
-Give realistic examples of AI in healthcare.
+Give AT LEAST THREE realistic and detailed examples.
+
+Include examples such as:
+1. AI-assisted medical image analysis to flag potentially
+   abnormal findings for radiologist review.
+2. AI-assisted patient monitoring to identify warning patterns
+   that healthcare professionals can investigate.
+3. AI-assisted hospital administration for appointment scheduling,
+   resource allocation, and medical record organization.
+
+For every example, explain the healthcare problem, how AI works,
+a realistic scenario, benefits, limitations, possible failure
+situations, and the role of qualified healthcare professionals.
+
+Do not present AI-generated outputs as confirmed diagnoses.
+Do not suggest that AI independently prescribes treatment.
 
 ## Clinician Supervision and Patient Privacy
 Explain why qualified clinicians must supervise AI and how
 patient information should be protected.
 
+Discuss informed consent where applicable, data minimization,
+encryption, access control, secure storage, regulatory compliance,
+auditability, and human accountability.
+
+Explain why patients should not be denied appropriate medical
+attention because of an automated system.
+
 ## Conclusion
 Define safe boundaries for medical AI automation.
+Explain which administrative and decision-support activities
+can benefit from AI and why diagnosis, treatment decisions,
+and other high-risk clinical actions require qualified
+professional judgment and appropriate oversight.
 
 Treat AI as decision support, not a replacement for qualified
 medical professionals. Do not provide patient-specific medical advice.
@@ -108,26 +205,76 @@ Follow this exact Markdown structure:
 
 ## Low-criticality
 Provide EXACTLY FIVE numbered comparison points, numbered 1 to 5.
-Explain current capabilities, limitations, risks, and realistic future scope.
+
+Compare AI and Quantum Computing in low-criticality applications.
+Include realistic examples such as text generation, basic data
+classification, recommendation systems, and experimental
+quantum simulations.
+
+Explain current capabilities, limitations, risks, and realistic
+future scope. Distinguish widely available AI tools from
+experimental or specialized quantum computing systems.
 
 ## Medium-criticality
 Provide EXACTLY FIVE numbered comparison points, numbered 1 to 5.
-Explain current capabilities, limitations, risks, and realistic future scope.
+
+Compare AI and Quantum Computing in medium-criticality applications.
+Include realistic examples such as business forecasting,
+financial risk analysis, logistics optimization, and scientific
+research.
+
+Explain how AI currently supports practical decision-making,
+where quantum computing research may eventually contribute,
+and why neither technology should be assumed to produce
+reliable results without validation.
+
+Discuss data quality, computational requirements, cost,
+implementation complexity, and human supervision.
 
 ## High-criticality
 Provide EXACTLY FIVE numbered comparison points, numbered 1 to 5.
-Explain current capabilities, limitations, risks, and realistic future scope.
+
+Compare AI and Quantum Computing in high-criticality applications.
+Include realistic examples such as healthcare decision support,
+critical infrastructure, cybersecurity research, and
+scientific simulations.
+
+Explain the safety requirements, limitations, reliability
+concerns, validation needs, and consequences of incorrect results.
+
+Discuss why high-impact decisions require expert supervision,
+testing, and established safety procedures.
 
 ## Overall Comparison
-Compare cost, maturity, speed, reliability, data handling,
-and practical applications.
+Compare AI and Quantum Computing across:
+- Core working principles.
+- Current technological maturity.
+- Computational speed and efficiency.
+- Hardware and infrastructure requirements.
+- Cost and accessibility.
+- Reliability and limitations.
+- Data handling and practical applications.
+- Current commercial adoption.
+
+Clearly distinguish classical AI computing from quantum computing.
+Explain that quantum computing is not automatically faster
+than classical computing and provides advantages only for
+certain suitable problems.
 
 ## Conclusion and Future Scope
 Summarize realistic future opportunities and limitations.
 
+Explain possible hybrid approaches combining classical computing,
+AI, and quantum computing research.
+
+Discuss the potential for future optimization, scientific
+discovery, and specialized computational applications.
+
 Explain that quantum computing does not automatically provide
-speedups and cannot generally replace AI. Distinguish current
-AI applications from experimental quantum computing.
+speedups and cannot generally replace AI.
+Distinguish current AI applications from experimental quantum
+computing and avoid presenting theoretical possibilities
+as established real-world capabilities.
 
 Do not add extra numbered comparison points inside the
 three criticality sections.
